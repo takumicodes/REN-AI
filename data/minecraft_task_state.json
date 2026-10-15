@@ -1,29 +1,996 @@
 {
-  "active_task": null,
-  "history": [
-    {
-      "id": "task_1787999301187",
-      "name": "Give mace to Superiorx80",
-      "goal": {
-        "goal_type": "GIVE_ITEM",
+  "active_task": {
+    "id": "task_1792079443976",
+    "name": "Give mace to Superiorx80",
+    "goal": {
+      "goal_type": "GIVE_ITEM",
+      "parameters": {
+        "player": "Superiorx80",
+        "item_name": "mace",
+        "count": 2
+      },
+      "raw_text": "give me mace and wincharge",
+      "target_player": "Superiorx80",
+      "priority": 100,
+      "created_at": 1792079443.966724
+    },
+    "subtasks": [
+      {
+        "id": "step_1",
+        "action": "give",
         "parameters": {
           "player": "Superiorx80",
           "item_name": "mace",
           "count": 2
         },
-        "raw_text": "give me mace and wincharge",
-        "target_player": "Superiorx80",
+        "status": "PENDING",
+        "attempts": 0,
+        "max_attempts": 3,
+        "error": null,
+        "result_details": {}
+      }
+    ],
+    "status": "IN_PROGRESS",
+    "current_subtask_index": 0,
+    "created_at": 1792079443.9766142,
+    "updated_at": 1792079443.9766142,
+    "failure_reason": null,
+    "progress_percentage": 0.0
+  },
+  "history": [
+    {
+      "id": "task_1792079432558",
+      "name": "Build Aesthetic Medieval Cottage",
+      "goal": {
+        "goal_type": "BUILD_HOUSE",
+        "parameters": {
+          "structure_type": "medieval_cottage",
+          "style": "medieval_cottage"
+        },
+        "raw_text": "REN, build me a house",
+        "target_player": "CyanCode",
         "priority": 100,
-        "created_at": 1787999301.1871598
+        "created_at": 1792079432.5510576
       },
       "subtasks": [
         {
-          "id": "step_1",
-          "action": "give",
+          "id": "build_step_1",
+          "action": "gather",
           "parameters": {
-            "player": "Superiorx80",
-            "item_name": "mace",
-            "count": 2
+            "block_type": "wood",
+            "count": 35
+          },
+          "status": "PENDING",
+          "attempts": 0,
+          "max_attempts": 3,
+          "error": null,
+          "result_details": {}
+        },
+        {
+          "id": "build_step_2",
+          "action": "craft",
+          "parameters": {
+            "item_name": "oak_planks",
+            "count": 35
+          },
+          "status": "PENDING",
+          "attempts": 0,
+          "max_attempts": 3,
+          "error": null,
+          "result_details": {}
+        },
+        {
+          "id": "build_step_3",
+          "action": "build_structure",
+          "parameters": {
+            "structure_name": "medieval_cottage",
+            "width": 6,
+            "length": 6,
+            "height": 6,
+            "blocks": [
+              {
+                "x": 3,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 4,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 7,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 8,
+                "y": 64,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 65,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 4,
+                "y": 65,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 65,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 65,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 65,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 65,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 65,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 65,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 65,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 2,
+                "type": "glass"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 3,
+                "type": "glass"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 66,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 4,
+                "y": 66,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 66,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 66,
+                "z": 5,
+                "type": "glass"
+              },
+              {
+                "x": 6,
+                "y": 66,
+                "z": 0,
+                "type": "glass"
+              },
+              {
+                "x": 6,
+                "y": 66,
+                "z": 5,
+                "type": "glass"
+              },
+              {
+                "x": 7,
+                "y": 66,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 66,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 2,
+                "type": "glass"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 3,
+                "type": "glass"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 66,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 67,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 4,
+                "y": 67,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 67,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 67,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 67,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 67,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 67,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 67,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 67,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 0,
+                "type": "oak_log"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 67,
+                "z": 5,
+                "type": "oak_log"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 3,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 4,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 6,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 7,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 0,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 1,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 2,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 3,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 4,
+                "type": "oak_planks"
+              },
+              {
+                "x": 8,
+                "y": 68,
+                "z": 5,
+                "type": "oak_planks"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 5,
+                "y": 69,
+                "z": 5,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 0,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 1,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 2,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 3,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 4,
+                "type": "cobblestone"
+              },
+              {
+                "x": 6,
+                "y": 69,
+                "z": 5,
+                "type": "cobblestone"
+              }
+            ],
+            "interior": [
+              {
+                "feature": "crafting_table",
+                "pos": {
+                  "x": 4,
+                  "y": 65,
+                  "z": 4
+                }
+              },
+              {
+                "feature": "furnace",
+                "pos": {
+                  "x": 5,
+                  "y": 65,
+                  "z": 4
+                }
+              },
+              {
+                "feature": "chest",
+                "pos": {
+                  "x": 7,
+                  "y": 65,
+                  "z": 4
+                }
+              },
+              {
+                "feature": "white_bed",
+                "pos": {
+                  "x": 7,
+                  "y": 65,
+                  "z": 1
+                }
+              },
+              {
+                "feature": "torch",
+                "pos": {
+                  "x": 5,
+                  "y": 67,
+                  "z": 1
+                }
+              },
+              {
+                "feature": "torch",
+                "pos": {
+                  "x": 6,
+                  "y": 67,
+                  "z": 4
+                }
+              }
+            ]
           },
           "status": "PENDING",
           "attempts": 0,
@@ -34,64 +1001,30 @@
       ],
       "status": "CANCELLED",
       "current_subtask_index": 0,
-      "created_at": 1787999301.1871598,
-      "updated_at": 1787999301.1871598,
-      "failure_reason": "New player directive",
+      "created_at": 1792079432.558619,
+      "updated_at": 1792079432.558619,
+      "failure_reason": "Switched to speedrun",
       "progress_percentage": 0.0
     },
     {
-      "id": "task_1788082318358",
-      "name": "Follow CyanCode",
+      "id": "task_1792079443955",
+      "name": "Duel Superiorx80",
       "goal": {
-        "goal_type": "FOLLOW_PLAYER",
+        "goal_type": "PVP_COMBAT",
         "parameters": {
-          "player": "CyanCode"
+          "player": "Superiorx80"
         },
-        "raw_text": "follow me",
-        "target_player": "CyanCode",
+        "raw_text": "pvp with me",
+        "target_player": "Superiorx80",
         "priority": 100,
-        "created_at": 1788082318.357005
+        "created_at": 1792079443.955623
       },
       "subtasks": [
         {
           "id": "step_1",
-          "action": "follow",
+          "action": "pvp",
           "parameters": {
-            "player": "CyanCode"
-          },
-          "status": "COMPLETED",
-          "attempts": 0,
-          "max_attempts": 3,
-          "error": null,
-          "result_details": {}
-        }
-      ],
-      "status": "COMPLETED",
-      "current_subtask_index": 1,
-      "created_at": 1788082318.3580031,
-      "updated_at": 1788082318.3649826,
-      "failure_reason": null,
-      "progress_percentage": 100.0
-    },
-    {
-      "id": "task_1788082425423",
-      "name": "CHAT",
-      "goal": {
-        "goal_type": "CHAT",
-        "parameters": {
-          "message": "hello"
-        },
-        "raw_text": "hello",
-        "target_player": "CyanCode",
-        "priority": 50,
-        "created_at": 1788082425.421035
-      },
-      "subtasks": [
-        {
-          "id": "step_1",
-          "action": "chat",
-          "parameters": {
-            "message": "hello"
+            "player": "Superiorx80"
           },
           "status": "PENDING",
           "attempts": 0,
@@ -102,9 +1035,9 @@
       ],
       "status": "CANCELLED",
       "current_subtask_index": 0,
-      "created_at": 1788082425.4230256,
-      "updated_at": 1788082425.4230256,
-      "failure_reason": "Switched to speedrun",
+      "created_at": 1792079443.955623,
+      "updated_at": 1792079443.955623,
+      "failure_reason": "New player directive",
       "progress_percentage": 0.0
     }
   ]

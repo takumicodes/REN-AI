@@ -14,6 +14,8 @@ security = HTTPBearer(auto_error=False)
 
 from pathlib import Path
 
+from ren.config.settings import settings
+
 # Failed attempt tracker for brute-force prevention: ip -> list of timestamps
 _failed_attempts: Dict[str, list] = {}
 MAX_FAILED_ATTEMPTS = 5
@@ -38,6 +40,11 @@ def load_dotenv_if_present():
             pass
 
 
+def is_auth_mandatory() -> bool:
+    """In cloud/production environment, authentication cannot silently become disabled."""
+    return settings.IS_CLOUD or os.getenv("REN_REQUIRE_AUTH", "").lower() in ("true", "1", "yes")
+
+
 def get_configured_access_key() -> Optional[str]:
     """Retrieves access key from environment (REN_AUTH_TOKEN or REN_ACCESS_KEY) or None if auth is disabled."""
     load_dotenv_if_present()
@@ -58,7 +65,7 @@ def generate_passkey(length: int = 6) -> str:
 
 def is_auth_enabled() -> bool:
     """Checks if access control is currently enabled."""
-    return get_configured_access_key() is not None
+    return is_auth_mandatory() or (get_configured_access_key() is not None)
 
 
 def is_rate_limited(ip: str) -> bool:
@@ -88,7 +95,11 @@ def verify_token(provided_token: Optional[str], ip: str = "unknown") -> bool:
     """Verifies provided token against configured access key."""
     configured_key = get_configured_access_key()
     if not configured_key:
-        return True  # Auth is disabled
+        if is_auth_mandatory():
+            # In cloud / production mode, auth cannot be disabled. Deny access when secret is absent.
+            record_failed_attempt(ip)
+            return False
+        return True  # Auth is disabled only on local dev desktop
 
     if is_rate_limited(ip):
         raise HTTPException(
@@ -115,8 +126,9 @@ async def require_auth(
 ) -> bool:
     """FastAPI dependency enforcing authentication on protected endpoints."""
     configured_key = get_configured_access_key()
-    if not configured_key:
-        return True  # Auth is disabled
+    if not configured_key and not is_auth_mandatory():
+        return True  # Auth is disabled only in local dev mode when no key set
+
 
     client_ip = request.client.host if request.client else "unknown"
 

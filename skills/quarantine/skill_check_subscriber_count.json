@@ -1,0 +1,29 @@
+{
+  "name": "Skill_Check_Subscriber_Count",
+  "description": "Skill to skill_check_subscriber_count",
+  "version": "1.0.0",
+  "triggers": [
+    "skill_check_subscriber_count"
+  ],
+  "capabilities": [
+    "skill check subscriber count"
+  ],
+  "dependencies": [],
+  "supported_devices": [
+    "pc_host",
+    "phone"
+  ],
+  "entrypoint": "main",
+  "parameters": {},
+  "input_schema": {},
+  "output_schema": {},
+  "permissions": [],
+  "risk_level": "LOW",
+  "enabled": true,
+  "created_at": "2026-10-05T09:20:23.332893",
+  "source_task": "If it is not registered as active and do it",
+  "tests": [],
+  "provenance": "llm_generated",
+  "confidence": 0.8,
+  "tested": false
+}

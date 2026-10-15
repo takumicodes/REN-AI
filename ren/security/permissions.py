@@ -96,7 +96,28 @@ class PermissionManager:
                         requires_user_confirmation=False,
                     )
 
-        # 2. Determine highest risk tier from required permissions
+        # 2. Cloud Mode Safety Gate: Disable unsafe local host execution in cloud environment
+        if settings.IS_CLOUD:
+            cloud_restricted_perms = {
+                PermissionCategory.TERMINAL_EXECUTE,
+                PermissionCategory.PROCESS_START,
+                PermissionCategory.PROCESS_STOP,
+                PermissionCategory.SYSTEM_MODIFY,
+                PermissionCategory.REN_MODIFY,
+                PermissionCategory.FILESYSTEM_DELETE,
+            }
+            is_dev = bool(details and details.get("is_developer_authenticated", False))
+            for perm in required_permissions:
+                if perm in cloud_restricted_perms and not is_dev:
+                    security_logger.warning(f"BLOCKED cloud operation requiring '{perm.value}': {operation_desc}")
+                    return PermissionCheckResult(
+                        allowed=False,
+                        risk=PermissionRisk.BLOCKED,
+                        reason=f"Host operation requiring '{perm.value}' is disabled in cloud hosting mode.",
+                        requires_user_confirmation=False,
+                    )
+
+        # 3. Determine highest risk tier from required permissions
         highest_risk = PermissionRisk.LOW
         for perm in required_permissions:
             risk = RISK_MAP.get(perm, PermissionRisk.MEDIUM)
@@ -105,14 +126,15 @@ class PermissionManager:
             elif risk == PermissionRisk.MEDIUM and highest_risk != PermissionRisk.HIGH:
                 highest_risk = PermissionRisk.MEDIUM
 
-        # 3. Path-based sensitivity checks
+        # 4. Path-based sensitivity checks
         if details and "path" in details:
             target_path = str(details["path"]).lower()
             # Deleting or modifying outside project workspace elevates risk
             if any(p in target_path for p in ["c:\\windows", "/etc", "/usr", "c:\\program files"]):
                 highest_risk = PermissionRisk.HIGH
 
-        # 4. Low-Risk: Auto-approve without asking confirmation
+        # 5. Low-Risk: Auto-approve without asking confirmation
+
         if highest_risk == PermissionRisk.LOW:
             return PermissionCheckResult(
                 allowed=True,

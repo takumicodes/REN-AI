@@ -14,15 +14,42 @@ import webbrowser
 from typing import Optional, Callable, Any
 
 # Speech & Audio
-import speech_recognition as sr
-from voice import speak, is_internet_available
-import voice
+try:
+    import speech_recognition as sr
+except ImportError:
+    sr = None
+
+try:
+    from voice import speak, is_internet_available
+    import voice
+except ImportError:
+    speak = lambda text: None
+    is_internet_available = lambda: True
+    voice = None
 
 # System & Modules
-from system_monitor import system_status
-from gesture_control import GestureController
-from nn import start_nn
-from smart_todo import add_task, get_all_tasks, clear_all_tasks
+try:
+    from system_monitor import system_status
+except ImportError:
+    system_status = lambda: {"cpu": 0, "ram": 0}
+
+try:
+    from gesture_control import GestureController
+except ImportError:
+    GestureController = None
+
+try:
+    from nn import start_nn
+except ImportError:
+    start_nn = None
+
+try:
+    from smart_todo import add_task, get_all_tasks, clear_all_tasks
+except ImportError:
+    add_task = lambda t: None
+    get_all_tasks = lambda: []
+    clear_all_tasks = lambda: None
+
 
 # New REN Agent Runtime
 from ren.core.agent import agent_runtime
@@ -47,8 +74,13 @@ def stop_operations() -> str:
     global is_processing
     is_processing = False
     agent_logger.info("Stop operations requested.")
-    voice.stop_speaking()
+    if voice and hasattr(voice, "stop_speaking"):
+        try:
+            voice.stop_speaking()
+        except Exception:
+            pass
     return agent_runtime.stop_operations()
+
 
 
 def submit_typed_prompt(prompt: str, image_base64: Optional[str] = None, thinking_mode: str = "MEDIUM", think_hard: bool = False):
@@ -107,13 +139,13 @@ def start_assistant(ui_callback: Optional[Callable[[str, Any], None]] = None, st
 
     # Check network connectivity
     internet_active = is_internet_available()
-    status = system_status()
-    gesture = GestureController()
+    gesture = GestureController() if GestureController else None
 
-    if internet_active:
+    if internet_active and sr is not None:
         try:
             recognizer = sr.Recognizer()
             mic = sr.Microphone()
+
             recognizer.dynamic_energy_threshold = True
             recognizer.energy_threshold = 180
 

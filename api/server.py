@@ -14,9 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, RedirectResponse
 
-from api.auth import require_auth
+from api.auth import require_auth, get_configured_access_key
 from api.routes.auth import router as auth_router
-from api.routes.status import router as status_router
+from api.routes.status import router as status_router, health_check as status_health_check
 from api.routes.conversations import router as conversations_router
 from api.routes.skills import router as skills_router
 from api.routes.tts import router as tts_router
@@ -61,17 +61,30 @@ def get_local_ip() -> str:
 async def lifespan(app: FastAPI):
     """Lifespan context for server startup & shutdown events."""
     local_ip = get_local_ip()
-    port = int(os.getenv("REN_SERVER_PORT", "8000"))
-    
+    port = int(os.getenv("PORT", os.getenv("REN_SERVER_PORT", "8000")))
+
+    mode_label = "CLOUD HOSTED (RENDER)" if settings.IS_CLOUD else "LOCAL DESKTOP"
     print("\n" + "=" * 62)
-    print(" [*] REN-AI MOBILE & WEB SERVER ONLINE")
+    print(f" [*] REN-AI SERVER ONLINE [{mode_label}]")
     print("=" * 62)
-    print(f"  - Local Desktop Access : http://localhost:{port}")
-    print(f"  - Phone / Wi-Fi Access : http://{local_ip}:{port}")
+    print(f"  - Server Binding Port  : {port}")
+    if not settings.IS_CLOUD:
+        print(f"  - Local Desktop Access : http://localhost:{port}")
+        print(f"  - Phone / Wi-Fi Access : http://{local_ip}:{port}")
+    print(f"  - Health Check URL     : http://localhost:{port}/health")
     print(f"  - API Documentation    : http://localhost:{port}/docs")
+    print("=" * 62)
+
+    if settings.IS_CLOUD:
+        access_key = get_configured_access_key()
+        if not access_key:
+            print("  [!] WARNING: Running on cloud without REN_AUTH_TOKEN / REN_ACCESS_KEY!")
+            print("      Protected endpoints will deny unauthorized access.")
+        else:
+            print("  [+] Authentication: ACTIVE (Passkey protection enabled)")
     print("=" * 62 + "\n")
-    
-    agent_logger.info(f"REN API Server started on http://{local_ip}:{port}")
+
+    agent_logger.info(f"REN API Server started on port {port} (cloud_mode={settings.IS_CLOUD})")
     yield
     agent_logger.info("REN API Server shutting down...")
 
@@ -86,18 +99,35 @@ def create_app() -> FastAPI:
     )
 
     # Enable CORS for cross-origin or local network mobile requests
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    cors_origins_raw = os.getenv("REN_CORS_ORIGINS", "").strip()
+    if cors_origins_raw:
+        origins = [o.strip() for o in cors_origins_raw.split(",") if o.strip()]
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+    else:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origin_regex=".*",
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+
+    # Public Unauthenticated Health Check Endpoints (for Render, uptime probes, and load balancers)
+    @app.get("/health", tags=["Health"])
+    @app.get("/api/health", tags=["Health"])
+    async def render_health_check():
+        return await status_health_check()
 
     # Register Public Auth Router
     app.include_router(auth_router, prefix="/api")
 
-    # Register Protected API Routers (enforces auth if access key configured)
+    # Register Protected API Routers (enforces auth if access key configured or in cloud mode)
     app.include_router(status_router, prefix="/api", dependencies=[Depends(require_auth)])
     app.include_router(chat_router, prefix="/api", dependencies=[Depends(require_auth)])
     app.include_router(conversations_router, prefix="/api", dependencies=[Depends(require_auth)])
@@ -110,6 +140,7 @@ def create_app() -> FastAPI:
     app.include_router(events_router, prefix="/api", dependencies=[Depends(require_auth)])
     app.include_router(assets_router, prefix="/api", dependencies=[Depends(require_auth)])
     app.include_router(devices_router, prefix="/api", dependencies=[Depends(require_auth)])
+
 
     # Serve Mobile Web Client static files & PWA assets
     if MOBILE_DIR.exists():

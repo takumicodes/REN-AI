@@ -194,3 +194,51 @@
 [2026-09-04 19:37:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
 [2026-09-04 19:37:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'msfvenom': msfvenom -p windows/meterpreter
 [2026-09-04 19:37:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'aircrack-ng': aircrack-ng wpa.cap
+[2026-10-15 08:28:57] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:28:57] [INFO] [ren.security]: Developer capabilities updated: debug=False, tools=True
+[2026-10-15 08:28:57] [INFO] [ren.security]: Developer Mode deactivated.
+[2026-10-15 08:28:57] [WARNING] [ren.security]: Developer Mode: Failed authentication attempt.
+[2026-10-15 08:28:57] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'format': format c: /fs:ntfs
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'mimikatz': mimikatz.exe
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'hydra': hydra -l user -p pass 127.0.0.1 ssh
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'arpspoof': arpspoof -i eth0
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'rmdir /s /q c:\': rmdir /s /q c:\windows
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'msfvenom': msfvenom -p windows/meterpreter
+[2026-10-15 08:29:05] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'aircrack-ng': aircrack-ng wpa.cap
+[2026-10-15 08:49:35] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': terminal({'command': 'whoami'})
+[2026-10-15 08:49:35] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': python_execute({'code': 'import os; print(os.getcwd())'})
+[2026-10-15 08:51:21] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:51:21] [INFO] [ren.security]: Developer capabilities updated: debug=False, tools=True
+[2026-10-15 08:51:21] [INFO] [ren.security]: Developer Mode deactivated.
+[2026-10-15 08:51:21] [WARNING] [ren.security]: Developer Mode: Failed authentication attempt.
+[2026-10-15 08:51:21] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:51:30] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'format': format c: /fs:ntfs
+[2026-10-15 08:51:30] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'mimikatz': mimikatz.exe
+[2026-10-15 08:51:30] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:51:30] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'hydra': hydra -l user -p pass 127.0.0.1 ssh
+[2026-10-15 08:51:30] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'arpspoof': arpspoof -i eth0
+[2026-10-15 08:51:34] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': terminal({'command': 'whoami'})
+[2026-10-15 08:51:34] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': python_execute({'code': 'import os; print(os.getcwd())'})
+[2026-10-15 08:51:57] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'rmdir /s /q c:\': rmdir /s /q c:\windows
+[2026-10-15 08:51:57] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:51:57] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'msfvenom': msfvenom -p windows/meterpreter
+[2026-10-15 08:51:57] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'aircrack-ng': aircrack-ng wpa.cap
+[2026-10-15 08:54:02] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:54:02] [INFO] [ren.security]: Developer capabilities updated: debug=False, tools=True
+[2026-10-15 08:54:02] [INFO] [ren.security]: Developer Mode deactivated.
+[2026-10-15 08:54:02] [WARNING] [ren.security]: Developer Mode: Failed authentication attempt.
+[2026-10-15 08:54:02] [INFO] [ren.security]: Developer Mode: Successful authentication.
+[2026-10-15 08:54:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'format': format c: /fs:ntfs
+[2026-10-15 08:54:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'mimikatz': mimikatz.exe
+[2026-10-15 08:54:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:54:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'hydra': hydra -l user -p pass 127.0.0.1 ssh
+[2026-10-15 08:54:11] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'arpspoof': arpspoof -i eth0
+[2026-10-15 08:54:15] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': terminal({'command': 'whoami'})
+[2026-10-15 08:54:15] [WARNING] [ren.security]: BLOCKED cloud operation requiring 'terminal.execute': python_execute({'code': 'import os; print(os.getcwd())'})
+[2026-10-15 08:54:34] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'rmdir /s /q c:\': rmdir /s /q c:\windows
+[2026-10-15 08:54:34] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'sqlmap': sqlmap -u http://example.com
+[2026-10-15 08:54:34] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'msfvenom': msfvenom -p windows/meterpreter
+[2026-10-15 08:54:34] [WARNING] [ren.security]: BLOCKED command matched blacklist pattern 'aircrack-ng': aircrack-ng wpa.cap

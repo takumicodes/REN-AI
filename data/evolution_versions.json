@@ -20,9 +20,9 @@
       "state": "ARCHIVED",
       "benchmark_score": 0.93,
       "changes_summary": "Upgraded retrieval calibration rules.",
-      "created_at": 1788575822.8278859,
-      "promoted_at": 1788575822.829974,
-      "dataset_sample_count": 2,
+      "created_at": 1792079642.2563055,
+      "promoted_at": 1792079642.2604885,
+      "dataset_sample_count": 5,
       "artifacts_path": null
     }
   }

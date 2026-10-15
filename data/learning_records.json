@@ -37,5 +37,44 @@
     "training_candidate": true,
     "created_at": 1788575822.8188894,
     "updated_at": 1788575822.823893
+  },
+  "learn_e5d8ec8a": {
+    "id": "learn_e5d8ec8a",
+    "experience": "Cloudflare tunnel restarted with new URL",
+    "lesson": "Preserve persistent device identity across tunnel endpoint rotations",
+    "source": "user_interaction",
+    "confidence": 0.8999999999999999,
+    "times_confirmed": 4,
+    "times_failed": 0,
+    "status": "validated",
+    "training_candidate": true,
+    "created_at": 1792078137.2953088,
+    "updated_at": 1792078137.3006172
+  },
+  "learn_e48bc7c7": {
+    "id": "learn_e48bc7c7",
+    "experience": "Cloudflare tunnel restarted with new URL",
+    "lesson": "Preserve persistent device identity across tunnel endpoint rotations",
+    "source": "user_interaction",
+    "confidence": 0.8999999999999999,
+    "times_confirmed": 4,
+    "times_failed": 0,
+    "status": "validated",
+    "training_candidate": true,
+    "created_at": 1792079480.9684343,
+    "updated_at": 1792079481.0038528
+  },
+  "learn_64602fbc": {
+    "id": "learn_64602fbc",
+    "experience": "Cloudflare tunnel restarted with new URL",
+    "lesson": "Preserve persistent device identity across tunnel endpoint rotations",
+    "source": "user_interaction",
+    "confidence": 0.8999999999999999,
+    "times_confirmed": 4,
+    "times_failed": 0,
+    "status": "validated",
+    "training_candidate": true,
+    "created_at": 1792079642.22278,
+    "updated_at": 1792079642.2482107
   }
 }

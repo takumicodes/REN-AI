@@ -28,7 +28,8 @@ class PathSettings:
     DREAM_LOG_FILE: Path = field(init=False)
 
     def __post_init__(self):
-        self.DATA_DIR = self.ROOT_DIR / "data"
+        data_env = os.getenv("REN_DATA_DIR")
+        self.DATA_DIR = Path(data_env).resolve() if data_env else (self.ROOT_DIR / "data")
         self.LOGS_DIR = self.ROOT_DIR / "logs"
         self.SKILLS_DIR = self.ROOT_DIR / "skills"
         self.ACTIVE_SKILLS_DIR = self.SKILLS_DIR / "active"
@@ -70,6 +71,12 @@ class ModelSettings:
     MAX_TOKENS_PLANNING: int = int(os.getenv("REN_MAX_TOKENS_PLANNING", "1024"))
     NUM_CTX: int = int(os.getenv("REN_NUM_CTX", "16384"))
     TIMEOUT_SECONDS: int = int(os.getenv("REN_LLM_TIMEOUT", "120"))
+    # Cloud Hosted Model settings
+    GEMINI_API_KEY: Optional[str] = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("REN_GEMINI_API_KEY"))
+    OPENAI_API_KEY: Optional[str] = field(default_factory=lambda: os.getenv("OPENAI_API_KEY") or os.getenv("REN_OPENAI_API_KEY"))
+    OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    CLOUD_MODEL_NAME: str = os.getenv("REN_CLOUD_MODEL_NAME", "")
+
 
 
 @dataclass
@@ -143,11 +150,27 @@ class AutonomySettings:
 @dataclass
 class DeveloperSettings:
     """Developer/Admin mode security and capability settings."""
-    SECRET_KEY: str = os.getenv("REN_DEVELOPER_SECRET", "ren_dev_admin_2026")
+    SECRET_KEY: Optional[str] = None
     DEFAULT_DEBUG: bool = False
     ENABLE_SKILL_DEV: bool = True
     ENABLE_ADVANCED_TOOLS: bool = True
     ENABLE_AUTONOMOUS_TOOLS: bool = True
+
+    def __post_init__(self):
+        explicit_secret = os.getenv("REN_DEVELOPER_SECRET", "").strip()
+        is_cloud = bool(
+            os.getenv("RENDER")
+            or os.getenv("REN_CLOUD_MODE", "").lower() in ("true", "1", "yes")
+            or os.getenv("ENVIRONMENT") == "production"
+            or os.getenv("REN_ENVIRONMENT") == "production"
+        )
+        if explicit_secret:
+            self.SECRET_KEY = explicit_secret
+        elif not is_cloud:
+            # Only provide default development passkey when running locally on desktop
+            self.SECRET_KEY = "ren_dev_admin_2026"
+        else:
+            self.SECRET_KEY = None
 
 
 @dataclass
@@ -158,12 +181,21 @@ class SystemSettings:
     CREATOR_NICKNAME: str = "Cyan Code"
     VERSION: str = "2.0.0"
     LOG_LEVEL: str = os.getenv("REN_LOG_LEVEL", "INFO")
+    IS_CLOUD: bool = field(
+        default_factory=lambda: bool(
+            os.getenv("RENDER")
+            or os.getenv("REN_CLOUD_MODE", "").lower() in ("true", "1", "yes")
+            or os.getenv("ENVIRONMENT") == "production"
+            or os.getenv("REN_ENVIRONMENT") == "production"
+        )
+    )
     PATHS: PathSettings = field(default_factory=PathSettings)
     MODEL: ModelSettings = field(default_factory=ModelSettings)
     AGENT: AgentSettings = field(default_factory=AgentSettings)
     SECURITY: SecuritySettings = field(default_factory=SecuritySettings)
     AUTONOMY: AutonomySettings = field(default_factory=AutonomySettings)
     DEVELOPER: DeveloperSettings = field(default_factory=DeveloperSettings)
+
 
 
 # Global singleton settings instance

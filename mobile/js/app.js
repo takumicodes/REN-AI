@@ -767,14 +767,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- Camera Vision Snapshot Handler ---
     btnCamera.addEventListener("click", async () => {
-        showToast("Taking camera snapshot...", "info");
+        showToast("Accessing camera...", "info");
         const snap = await sensors.takeCameraSnapshot();
         if (snap && snap.base64) {
             userInput.value = "What is in front of the camera?";
             userInput.dispatchEvent(new Event("input"));
             sendMessage();
+        } else {
+            // Fallback to file picker if camera is unavailable (e.g. on smartboard)
+            if (mobileImageFile) mobileImageFile.click();
         }
     });
+
 
     // --- Web Speech API (Microphone Input) ---
     function initSpeechRecognition() {
@@ -1337,13 +1341,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 systemModelVal.textContent = data.agent.active_model || "hermes3:3b";
             }
 
-            if (data.ollama && data.ollama.online === false) {
+            const isModelOnline = data.model_online !== undefined
+                ? data.model_online
+                : ((data.model && data.model.online) || (data.ollama && data.ollama.online));
+
+            if (isModelOnline === false) {
                 if (!isGenerating) {
-                    setStatus("ollama-offline", "Ollama Offline");
+                    setStatus("ollama-offline", "Model Offline");
                 }
             } else if (!isGenerating && !isSleeping) {
                 setStatus("online", "Online");
             }
+
         } catch (e) {
             if (!navigator.onLine) {
                 setStatus("internet-offline", "No Internet");
@@ -1404,13 +1413,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    if (btnCamera) {
-        btnCamera.addEventListener("click", () => {
-            if (mobileImageFile) mobileImageFile.click();
-        });
-    }
-
     if (mobileBtnThinkHard) {
+
         mobileBtnThinkHard.addEventListener("click", () => {
             isThinkHardActive = !isThinkHardActive;
             mobileBtnThinkHard.classList.toggle("active", isThinkHardActive);

@@ -128,18 +128,19 @@ class MobileSensors {
             this.lastZ = acc.z;
         };
 
-        // For iOS 13+ permission requirement
-        if (typeof DeviceMotionEvent.requestPermission === "function") {
+        // For iOS 13+ permission requirement or standard devicemotion
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
             // Permission will be requested on first user touch / awakening
             window.addEventListener("click", () => {
                 DeviceMotionEvent.requestPermission().then(res => {
                     if (res === "granted") window.addEventListener("devicemotion", handleMotion);
                 }).catch(() => {});
             }, { once: true });
-        } else {
+        } else if (typeof window !== "undefined" && "DeviceMotionEvent" in window) {
             window.addEventListener("devicemotion", handleMotion);
         }
     }
+
 
     onShakeDetected() {
         this.app.showToast("😵 Whoa... you're making me dizzy!", "info");

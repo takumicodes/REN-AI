@@ -6,7 +6,7 @@
         "y": 64.0,
         "z": -100.0
       },
-      "updated_at": 1787999300.7703836,
+      "updated_at": 1792079443.1919882,
       "metadata": {}
     },
     "death_point": {
@@ -758,6 +758,51 @@
       },
       "importance": 0.9,
       "timestamp": 1787999300.7703836,
+      "location": null,
+      "tags": [
+        "test_event"
+      ]
+    },
+    {
+      "id": "ep_1792078070115",
+      "category": "episodic",
+      "content": {
+        "event": "test_event",
+        "summary": "Completed self-test check",
+        "details": {}
+      },
+      "importance": 0.9,
+      "timestamp": 1792078070.115698,
+      "location": null,
+      "tags": [
+        "test_event"
+      ]
+    },
+    {
+      "id": "ep_1792078184363",
+      "category": "episodic",
+      "content": {
+        "event": "test_event",
+        "summary": "Completed self-test check",
+        "details": {}
+      },
+      "importance": 0.9,
+      "timestamp": 1792078184.3633513,
+      "location": null,
+      "tags": [
+        "test_event"
+      ]
+    },
+    {
+      "id": "ep_1792079443191",
+      "category": "episodic",
+      "content": {
+        "event": "test_event",
+        "summary": "Completed self-test check",
+        "details": {}
+      },
+      "importance": 0.9,
+      "timestamp": 1792079443.1919882,
       "location": null,
       "tags": [
         "test_event"

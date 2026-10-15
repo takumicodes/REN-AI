@@ -18,9 +18,9 @@ from ren.core.thinking import ThinkingMode, thinking_manager
 from ren.sessions.manager import session_manager
 from ren.monitoring.logger import agent_logger, error_logger
 from api.user_session import get_current_user_id
-import back_end
 
 router = APIRouter(prefix="/chat", tags=["Chat"])
+
 
 
 class ChatRequest(BaseModel):

@@ -96,7 +96,54 @@ python -m unittest discover -s Ren_Desktop_Assistant/tests
 
 ---
 
+## ☁️ Deploying REN-AI to Render (Cloud Web Service)
+
+REN-AI can be deployed as an autonomous 24/7 web service on [Render](https://render.com/), enabling access through any modern browser on a school smartboard, phone, tablet, or external laptop without needing your local computer or phone to be running.
+
+### 1. Architecture & Python Version
+* **Python Runtime**: `3.10.14` (pinned via `.python-version` and `render.yaml`).
+* **Cloud Dependencies**: `requirements-render.txt` installs only the headless, cloud-compatible packages (`fastapi`, `uvicorn[standard]`, `requests`, `edge-tts`, `psutil`, `Pillow`, `qrcode`, `python-multipart`, `httpx`). Native desktop-only packages (`pygame`, `pyautogui`, `mediapipe`, `opencv`, `pywebview`, `PyAudio`, `pystray`, `vosk`) remain in `requirements.txt` for local desktop use.
+* **Build Command**: `pip install -r requirements-render.txt`
+* **Start Command**: `uvicorn api.server:app --host 0.0.0.0 --port $PORT`
+* **Health Check Endpoint**: `/health` (public, unauthenticated, zero secrets leaked).
+
+### 2. Environment Variables Reference
+Configure these in the Render Dashboard (**Environment** tab):
+
+| Variable | Description | Required | Recommended Value |
+| :--- | :--- | :--- | :--- |
+| `REN_CLOUD_MODE` | Activates cloud security mode & tool sandboxing | Yes | `true` |
+| `REN_AUTH_TOKEN` | Passkey required to access the web client and APIs | Recommended | Secure passkey string (Render auto-generates if omitted) |
+| `REN_MODEL_PROVIDER` | Hosted model provider: `gemini` (recommended) or `openai` | Yes | `gemini` |
+| `GEMINI_API_KEY` | Google Gemini API key (multimodal & streaming) | If using Gemini | `AIzaSy...` |
+| `OPENAI_API_KEY` | OpenAI / Groq / OpenRouter API key | If using OpenAI | `sk-...` |
+| `OPENAI_BASE_URL` | Base URL for OpenAI-compatible hosted APIs | Optional | `https://api.openai.com/v1` or `https://api.groq.com/openai/v1` |
+| `REN_MODEL_NAME` | Model tag (defaults to `gemini-1.5-flash` or `gpt-4o-mini`) | Optional | `gemini-1.5-flash` |
+| `REN_DEVELOPER_SECRET` | Secret key for developer/admin mode (disabled by default in cloud) | Optional | Custom secret key |
+| `REN_DATA_DIR` | Mount path for Render Persistent Disk (for persistent memory) | Optional | `/var/data` |
+| `REN_CORS_ORIGINS` | Comma-separated list of allowed CORS origins | Optional | `*` or specific smartboard origin |
+
+### 3. Quick Deployment Steps
+1. **Push Repository**: Ensure `render.yaml`, `requirements-render.txt`, and `.python-version` are committed.
+2. **Create Web Service**: In the Render Dashboard, create a **New Web Service** pointing to your repository, or use **Blueprint** with `render.yaml`.
+3. **Set Secrets**: Add `GEMINI_API_KEY` and `REN_AUTH_TOKEN` under Environment Variables.
+4. **Deploy & Access**: Once deployed, navigate to `https://<your-service>.onrender.com/` in the smartboard or phone browser.
+
+### 4. Smartboard & Mobile Browser Features
+* **Authentication**: Prompts for your passkey (`REN_AUTH_TOKEN`) upon loading.
+* **Browser Voice & Hearing**: Uses the browser's Web Speech API (`SpeechRecognition`) for voice input and Edge TTS streaming / browser SpeechSynthesis for voice playback. Desktop local soundcards and microphones are decoupled.
+* **Camera & Touch Interaction**: Smartboard browsers without cameras automatically fall back to the file attachment picker for diagrams and screenshots.
+* **Session Isolation**: Each browser session generates an isolated user ID (`usr_...`), keeping school smartboard interactions private and separated from other devices.
+
+### 5. Cloud Storage & Free Tier Notes
+* **Free Tier Ephemeral Disk**: On Render's free tier, local disk storage (`data/`) resets when the service spins down or redeploys.
+* **Persistent Memory**: To preserve long-term episodic memory and conversations across restarts, attach a Render Persistent Disk (e.g. mounted at `/var/data`) and set `REN_DATA_DIR=/var/data`.
+* **Host Tool Sandboxing**: In cloud mode, host-destructive tools (`terminal`, `python_execute`, and process kill) are blocked to protect the cloud container.
+
+---
+
 ## ❤️ Community, Support & Contributing
+
 
 ### 📺 YouTube Channel
 Follow **[@cyan_code](https://www.youtube.com/@cyan_code)** on YouTube for AI development devlogs, architecture walkthroughs, tutorials, and project showcases:

@@ -8,8 +8,10 @@ const STATIC_ASSETS = [
     "/",
     "/static/css/style.css",
     "/static/js/app.js",
+    "/static/js/sensors.js",
     "/manifest.json"
 ];
+
 
 self.addEventListener("install", (event) => {
     event.waitUntil(

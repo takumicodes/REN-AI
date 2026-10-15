@@ -15,7 +15,12 @@ from typing import Optional, Callable, Dict, Any, Generator, Tuple
 
 from ren.config.settings import settings
 from ren.monitoring.logger import agent_logger, error_logger
-import voice
+try:
+    import voice
+except ImportError:
+    voice = None
+
+
 
 
 class SimpleVAD:
@@ -68,7 +73,8 @@ class VoicePipelineManager:
             if self.is_speaking:
                 agent_logger.info("Barge-in triggered: interrupting active TTS speech playback.")
                 self._interrupted = True
-                voice.stop_speaking()
+                if voice and hasattr(voice, "stop_speaking"):
+                    voice.stop_speaking()
                 self.is_speaking = False
 
     def speak(self, text: str, callback: Optional[Callable[[], None]] = None):
@@ -78,8 +84,10 @@ class VoicePipelineManager:
             self._interrupted = False
 
         try:
-            voice.speak(text)
+            if voice and hasattr(voice, "speak"):
+                voice.speak(text)
         finally:
+
             with self._lock:
                 self.is_speaking = False
             if callback:

@@ -1,7 +1,11 @@
 import edge_tts
 import asyncio
-import pygame
 import socket
+
+try:
+    import pygame
+except ImportError:
+    pygame = None
 
 def is_internet_available():
     try:
@@ -13,6 +17,8 @@ def is_internet_available():
         return False
 
 async def edge_speak(text):
+    if pygame is None:
+        return
     communicate = edge_tts.Communicate(
         text,
         voice="en-IN-PrabhatNeural"
@@ -23,6 +29,7 @@ async def edge_speak(text):
     pygame.mixer.init()
     pygame.mixer.music.load("speech.mp3")
     pygame.mixer.music.play()
+
 
     while pygame.mixer.music.get_busy():
         await asyncio.sleep(0.1)

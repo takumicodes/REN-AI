@@ -128,5 +128,83 @@
     "conversation_id": null,
     "user_id": "default",
     "prompt": "A majestic cybernetic falcon over Tokyo"
+  },
+  "e9c6d4b6-8dd": {
+    "type": "image",
+    "id": "e9c6d4b6-8dd",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/e9c6d4b6-8dd",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:28:57.397649",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "Futuristic neon holographic interface"
+  },
+  "51e1e02e-2bb": {
+    "type": "image",
+    "id": "51e1e02e-2bb",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/51e1e02e-2bb",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:28:57.597984",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "A majestic cybernetic falcon over Tokyo"
+  },
+  "5a1a544f-669": {
+    "type": "image",
+    "id": "5a1a544f-669",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/5a1a544f-669",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:51:21.146980",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "Futuristic neon holographic interface"
+  },
+  "5c46ad89-38b": {
+    "type": "image",
+    "id": "5c46ad89-38b",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/5c46ad89-38b",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:51:21.324044",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "A majestic cybernetic falcon over Tokyo"
+  },
+  "2e212259-adf": {
+    "type": "image",
+    "id": "2e212259-adf",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/2e212259-adf",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:54:02.391047",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "Futuristic neon holographic interface"
+  },
+  "78d55b92-8e0": {
+    "type": "image",
+    "id": "78d55b92-8e0",
+    "mime_type": "image/gif",
+    "url": "/api/assets/images/78d55b92-8e0",
+    "width": 512,
+    "height": 512,
+    "created_at": "2026-10-15T15:54:02.546492",
+    "provider": "mock",
+    "conversation_id": null,
+    "user_id": "default",
+    "prompt": "A majestic cybernetic falcon over Tokyo"
   }
 }
